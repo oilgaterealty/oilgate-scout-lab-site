@@ -1,0 +1,84 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oilgate Scout — 3-Mode Progression Lab</title>
+<style>
+:root{--bg:#0E1311;--bar:#141C18;--card:#18221D;--border:#293931;--ink:#ECF2EE;--muted:#8AA296;--accent:#E09F3E;--ok:#4ADE80}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Inter,sans-serif;line-height:1.45;padding:28px clamp(16px,4vw,56px) 72px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;border-bottom:1px solid var(--border);padding-bottom:18px;margin-bottom:26px}
+h1{font-size:clamp(24px,3.2vw,38px);letter-spacing:-.02em}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:12px;font-weight:700;background:var(--card);color:var(--ink)}
+.pill.acc{background:var(--accent);color:#0E1311;border-color:var(--accent)}
+.round{margin-bottom:44px;padding-bottom:32px;border-bottom:1px solid var(--border)}
+.r-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+h2{font-size:22px}
+.sha{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--accent)}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
+.grid2{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:14px}
+.shot{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;cursor:zoom-in}
+.shot img{width:100%;height:auto;display:block}
+.shot .lbl{padding:9px 12px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;color:var(--ink);border-top:1px solid var(--border)}
+.shot .lbl span{color:var(--muted);font-family:ui-monospace,Consolas,monospace;font-weight:600}
+#lb{position:fixed;inset:0;background:rgba(8,11,10,.94);display:none;align-items:center;justify-content:center;padding:24px;z-index:99;cursor:zoom-out}
+#lb.open{display:flex}
+#lb img{max-width:96vw;max-height:92vh;border:1px solid var(--border);border-radius:6px}
+@media(max-width:900px){.grid3,.grid2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Oilgate Scout — 3-Mode Progression Lab</h1>
+  <div class="pills">
+    <span class="pill">Setting 1 · Legacy</span>
+    <span class="pill acc">Setting 2 · Scout Upgraded</span>
+    <span class="pill acc">Setting 3 · Google 3D</span>
+  </div>
+</header>
+
+<section class="round">
+  <div class="r-head">
+    <h2>Round 4 — Visual Upgrade &amp; Desktop Google 3D Clip Fix</h2>
+    <div class="sha">2026-11-29 · commit 2d6f4a9 · local/reservoir-park-layer-upgrade</div>
+  </div>
+  <div class="grid3">
+    <div class="shot" onclick="openLb(this)"><img src="assets/r4/desktop-legacy.png" alt="R4 Desktop Legacy"><div class="lbl">Legacy <span>1440×900</span></div></div>
+    <div class="shot" onclick="openLb(this)"><img src="assets/r4/desktop-upgraded.png" alt="R4 Desktop Scout Upgraded"><div class="lbl">Scout Upgraded <span>1440×900</span></div></div>
+    <div class="shot" onclick="openLb(this)"><img src="assets/r4/desktop-google3d.png" alt="R4 Desktop Google 3D"><div class="lbl">Google 3D (Clipped) <span>1440×900</span></div></div>
+  </div>
+  <div class="grid2">
+    <div class="shot" onclick="openLb(this)"><img src="assets/r4/desktop-upgraded-closeup.png" alt="R4 Scout Upgraded Closeup"><div class="lbl">Scout Upgraded Close-Up <span>1440×900</span></div></div>
+    <div class="shot" onclick="openLb(this)"><img src="assets/r4/mobile-legacy.png" alt="R4 Mobile Legacy"><div class="lbl">Legacy <span>390×844</span></div></div>
+    <div class="shot" onclick="openLb(this)"><img src="assets/r4/mobile-upgraded.png" alt="R4 Mobile Upgraded"><div class="lbl">Scout Upgraded <span>390×844</span></div></div>
+    <div class="shot" onclick="openLb(this)"><img src="assets/r4/mobile-google3d.png" alt="R4 Mobile Google 3D"><div class="lbl">Google 3D <span>390×844</span></div></div>
+  </div>
+</section>
+
+<section class="round">
+  <div class="r-head">
+    <h2>Round 3 — Baseline (Reservoir Park)</h2>
+    <div class="sha">2026-11-28/29 · commit f48532c · local/reservoir-park-layer-upgrade</div>
+  </div>
+  <div class="grid3">
+    <div class="shot" onclick="openLb(this)"><img src="assets/r3/desktop-legacy.png" alt="R3 Desktop Legacy"><div class="lbl">Legacy <span>1440×900</span></div></div>
+    <div class="shot" onclick="openLb(this)"><img src="assets/r3/desktop-upgraded.png" alt="R3 Desktop Scout Upgraded"><div class="lbl">Scout Upgraded <span>1440×900</span></div></div>
+    <div class="shot" onclick="openLb(this)"><img src="assets/r3/desktop-google3d.png" alt="R3 Desktop Google 3D"><div class="lbl">Google 3D (Baseline) <span>1440×900</span></div></div>
+  </div>
+  <div class="grid2">
+    <div class="shot" onclick="openLb(this)"><img src="assets/r3/desktop-upgraded-closeup.png" alt="R3 Scout Upgraded Closeup"><div class="lbl">Scout Upgraded Close-Up <span>1440×900</span></div></div>
+    <div class="shot" onclick="openLb(this)"><img src="assets/r3/mobile-legacy.png" alt="R3 Mobile Legacy"><div class="lbl">Legacy <span>390×844</span></div></div>
+    <div class="shot" onclick="openLb(this)"><img src="assets/r3/mobile-upgraded.png" alt="R3 Mobile Upgraded"><div class="lbl">Scout Upgraded <span>390×844</span></div></div>
+    <div class="shot" onclick="openLb(this)"><img src="assets/r3/mobile-google3d.png" alt="R3 Mobile Google 3D"><div class="lbl">Google 3D <span>390×844</span></div></div>
+  </div>
+</section>
+
+<div id="lb" onclick="this.classList.remove('open')"><img id="lb-img" alt=""></div>
+<script>
+function openLb(el){document.getElementById('lb-img').src=el.querySelector('img').src;document.getElementById('lb').classList.add('open');}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lb').classList.remove('open');});
+</script>
+</body>
+</html>
