@@ -1,174 +1,107 @@
-﻿<!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oilgate Scout — 3-Mode Progression Lab</title>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Oilgate Scout 3D — Round Comparator</title>
 <style>
-:root{--bg:#0E1311;--bar:#141C18;--card:#18221D;--border:#293931;--ink:#ECF2EE;--muted:#8AA296;--accent:#E09F3E;--ok:#4ADE80}
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Inter,sans-serif;line-height:1.45;padding:28px clamp(16px,4vw,56px) 72px}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:14px;border-bottom:1px solid var(--border);padding-bottom:18px;margin-bottom:26px}
-h1{font-size:clamp(24px,3.2vw,38px);letter-spacing:-.02em}
-.pills{display:flex;flex-wrap:wrap;gap:8px}
-.pill{padding:6px 12px;border:1px solid var(--border);border-radius:999px;font-size:12px;font-weight:700;background:var(--card);color:var(--ink)}
-.pill.acc{background:var(--accent);color:#0E1311;border-color:var(--accent)}
-.round{margin-bottom:44px;padding-bottom:32px;border-bottom:1px solid var(--border)}
-.r-head{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:10px;margin-bottom:16px}
-h2{font-size:22px}
-.sha{font-family:ui-monospace,Consolas,monospace;font-size:12px;color:var(--accent)}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:14px}
-.grid2{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:14px}
-.shot{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;cursor:zoom-in}
-.shot img{width:100%;height:auto;display:block}
-.shot .lbl{padding:9px 12px;font-size:12px;font-weight:700;display:flex;justify-content:space-between;color:var(--ink);border-top:1px solid var(--border)}
-.shot .lbl span{color:var(--muted);font-family:ui-monospace,Consolas,monospace;font-weight:600}
-#lb{position:fixed;inset:0;background:rgba(8,11,10,.94);display:none;align-items:center;justify-content:center;padding:24px;z-index:99;cursor:zoom-out}
-#lb.open{display:flex}
-#lb img{max-width:96vw;max-height:92vh;border:1px solid var(--border);border-radius:6px}
-@media(max-width:900px){.grid3,.grid2{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<header>
-  <h1>Oilgate Scout — 3-Mode Progression Lab</h1>
-  <div class="pills">
-    <span class="pill">Setting 1 · Legacy</span>
-    <span class="pill acc">Setting 2 · Scout Upgraded</span>
-    <span class="pill acc">Setting 3 · Google 3D</span>
-  </div>
-</header>
-
-<section class="round" id="round-10">
-  <div class="r-head"><h2>Round 10 — Final Convergence &amp; Showcase</h2><div class="sha">2026-11-30 · GPT-6 (Codex) · tag scout-r10</div></div>
-  <p style="color:var(--muted);margin-bottom:16px">The final daylight diorama combines the measured water tower and house silhouettes, crafted park paths and yards, and street micro-life. Unified Scout lighting and softer canopy shadows preserve facade detail. Google keeps its photographed shadows, conservative desktop detail, finer mobile LOD and quieter county outlines. Mobile controls are larger, credits wrap, and the boundary meets a matching sky backdrop.</p>
-  <div class="grid3"><div class="shot" onclick="openLb(this)"><img src="assets/r10/desktop-legacy.png" alt="Round 10 Legacy" loading="lazy"><div class="lbl">Legacy <span>1440×900</span></div></div><div class="shot" onclick="openLb(this)"><img src="assets/r10/desktop-upgraded.png" alt="Round 10 Scout Upgraded" loading="lazy"><div class="lbl">Scout Upgraded <span>1440×900</span></div></div><div class="shot" onclick="openLb(this)"><img src="assets/r10/desktop-google3d.png" alt="Round 10 Google 3D" loading="lazy"><div class="lbl">Google 3D <span>1440×900</span></div></div></div>
-  <div class="grid2"><div class="shot" onclick="openLb(this)"><img src="assets/r10/desktop-upgraded-closeup.png" alt="Round 10 Scout Facade Close-Up" loading="lazy"><div class="lbl">Scout Facade Close-Up <span>1440×900</span></div></div><div class="shot" onclick="openLb(this)"><img src="assets/r10/mobile-legacy.png" alt="Round 10 Mobile Legacy" loading="lazy"><div class="lbl">Mobile Legacy <span>390×844</span></div></div><div class="shot" onclick="openLb(this)"><img src="assets/r10/mobile-upgraded.png" alt="Round 10 Mobile Scout Upgraded" loading="lazy"><div class="lbl">Mobile Scout Upgraded <span>390×844</span></div></div><div class="shot" onclick="openLb(this)"><img src="assets/r10/mobile-google3d.png" alt="Round 10 Mobile Google 3D" loading="lazy"><div class="lbl">Mobile Google 3D <span>390×844</span></div></div></div>
-  <p style="color:var(--muted);margin-top:16px">Seven hardware-GPU captures; zero console, page, HTTP or network errors. All 78 buildings, 235 trees and the 47.59 m tower remain. Cars stay on ten audited vehicular streets with no park-interior vehicle body corners. Google 3D is strictly display-only; Google, CESIUM ion and Data attribution remain visible. R6, R7 and R9 were compared directly; no verified R8 artifacts were available.</p>
+:root{--bg:#0b0f14;--p1:#121821;--p2:#17202c;--bd:#263244;--tx:#eef3f8;--mu:#93a4b8;--ac:#38bdf8;--wn:#fbbf24}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:var(--bg);color:var(--tx);line-height:1.4}
+.wrap{max-width:1480px;margin:0 auto;padding:16px 16px 56px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:14px;border-bottom:1px solid var(--bd);padding-bottom:10px}
+h1{margin:0;font-size:21px}.sub{color:var(--mu);font-size:13px;margin:3px 0 0}
+#round-comparator{background:var(--p1);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:22px}
+.row,.grp,.presets{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.row{justify-content:space-between;margin-bottom:10px}
+.presets{margin-bottom:12px;padding-top:8px;border-top:1px solid var(--bd)}
+label.sm{font-size:11px;color:var(--mu);font-weight:700;text-transform:uppercase}
+select,button.btn{background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:7px 10px;font-size:13px;font-weight:600;cursor:pointer}
+button.btn:hover{border-color:var(--ac)}button.btn.active{background:#133146;border-color:var(--ac);color:#e0f4ff}
+.cgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.ccard,.shot{background:var(--bg);border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+.chead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;padding:8px 10px;background:var(--p2);border-bottom:1px solid var(--bd)}
+.ctitle{font-size:14px;font-weight:700}.cmeta,.sha{font-size:12px;color:var(--mu);font-family:ui-monospace,monospace}
+.cimg{background:#070a0e;cursor:zoom-in;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center}
+.cimg img,.shot img{width:100%;height:100%;object-fit:contain;display:block}
+.shot img{aspect-ratio:16/10;object-fit:cover;cursor:zoom-in}
+.cnote{padding:8px 10px;font-size:12px;color:var(--mu);border-top:1px solid var(--bd)}
+section.round{background:var(--p1);border:1px solid var(--bd);border-radius:12px;padding:13px;margin-bottom:14px}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;margin-bottom:6px}.rhead h3{margin:0;font-size:15px}
+.rdesc{margin:0 0 10px;font-size:13px;color:var(--mu)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+@media(max-width:900px){.cgrid,.g3{grid-template-columns:1fr}.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.shot .lbl{padding:6px 9px;font-size:12px;font-weight:600;display:flex;justify-content:space-between;background:var(--p2)}
+.shot .lbl span{color:var(--mu);font-weight:400}
+details.more{margin-top:10px;border-top:1px solid var(--bd);padding-top:8px}
+details.more summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--ac)}
+.gap{font-size:12px;color:var(--wn);margin:6px 0 0}
+#lb{position:fixed;inset:0;background:rgba(4,7,11,.92);display:none;align-items:center;justify-content:center;flex-direction:column;z-index:9999;padding:18px}
+#lb.open{display:flex}#lb img{max-width:96vw;max-height:84vh;object-fit:contain;border-radius:10px}
+#lb-cap{margin-top:10px;font-size:13px}#lb-close{position:fixed;top:14px;right:16px;background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:6px 12px;cursor:pointer}
+</style></head><body><div class="wrap">
+<header><div><h1>Oilgate Scout 3D — Reservoir Park Round Comparator</h1><p class="sub">Compare any two saved rounds (R3–R10) side by side with verified commit dates and uniform 3-slot grids. Click any image to zoom.</p></div></header>
+<section id="round-comparator">
+<div class="row">
+  <div class="grp"><button type="button" class="btn active" id="m-r">Round vs Round</button><button type="button" class="btn" id="m-g">Scout Upgraded vs Google 3D</button></div>
+  <div class="grp"><label class="sm" for="l-r">Left</label><select id="l-r"></select><label class="sm" for="r-r">Right</label><select id="r-r"></select><button type="button" class="btn" id="swap">Swap</button></div>
+  <div class="grp"><label class="sm" for="v-m">View</label><select id="v-m"><option value="desktop-upgraded">Scout Upgraded (Desktop)</option><option value="desktop-google3d">Google 3D (Desktop)</option><option value="desktop-legacy">Legacy (Desktop)</option><option value="desktop-upgraded-closeup">Scout Close-Up (Desktop)</option><option value="mobile-upgraded">Mobile Upgraded</option><option value="mobile-google3d">Mobile Google 3D</option></select></div>
+</div>
+<div class="presets"><span class="sm">Quick:</span>
+  <button type="button" class="btn" data-p="r6-r9">R6 vs R9 (Upgraded)</button>
+  <button type="button" class="btn" data-p="r3-r10">R3 Earliest vs R10</button>
+  <button type="button" class="btn" data-p="r5-r10">R5 vs R10</button>
+  <button type="button" class="btn" data-p="r6-r10-c">R6 vs R10 (Close-Up)</button>
+  <button type="button" class="btn" data-p="r10-g">R10 Upgraded vs Google 3D</button>
+</div>
+<div class="cgrid">
+  <div class="ccard"><div class="chead"><span class="ctitle" id="lt"></span><span class="cmeta" id="lm"></span></div><div class="cimg" id="lw"><img id="li" alt=""></div><div class="cnote" id="ln"></div></div>
+  <div class="ccard"><div class="chead"><span class="ctitle" id="rt"></span><span class="cmeta" id="rm"></span></div><div class="cimg" id="rw"><img id="ri" alt=""></div><div class="cnote" id="rn"></div></div>
+</div>
 </section>
-
-<section class="round" id="round-9">
-  <div class="r-head"><h2>Round 9 — Micro-Life, Scale Polish &amp; Leaf-Level LOD</h2><div class="sha">2026-11-30 · GPT-6 (Codex) · tag scout-r9</div></div>
-  <p style="color:var(--muted);margin-bottom:16px">Meter-scale streetlights, hydrants, octagonal stop plates and parked driveway cars bring quiet neighborhood life to the open-data scene. Traffic follows ten park-safe streets with fixed lanes and soft route-end fades. All 78 buildings, the 47.59 m water tower and 235 trees were audited; tree crowns now respect measured lidar height and radius. A steeper camera clears foreground trees from facades. Google 3D warms parent coverage before finer display-only LOD (1.0 desktop / 1.5 mobile SSE), leaf preference and destination preload; available provider detail remains the limit. Visual QA rejected incomplete imagery at 0.75 SSE.</p>
-  <div class="grid3">
-    <div class="shot" onclick="openLb(this)"><img src="assets/r9/desktop-legacy.png" alt="Round 9 desktop Legacy"><div class="lbl">Legacy <span>1440×900</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r9/desktop-upgraded.png" alt="Round 9 Scout Upgraded neighborhood overview"><div class="lbl">Scout Upgraded <span>1440×900</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r9/desktop-google3d.png" alt="Round 9 Google 3D finer display LOD"><div class="lbl">Google 3D <span>1440×900</span></div></div>
-  </div>
-  <div class="grid2">
-    <div class="shot" onclick="openLb(this)"><img src="assets/r9/desktop-upgraded-closeup.png" alt="Round 9 neighborhood facade and street furniture closeup"><div class="lbl">Neighborhood Close-Up <span>1440×900</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r9/mobile-legacy.png" alt="Round 9 mobile Legacy"><div class="lbl">Legacy <span>390×844</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r9/mobile-upgraded.png" alt="Round 9 mobile Scout Upgraded"><div class="lbl">Scout Upgraded <span>390×844</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r9/mobile-google3d.png" alt="Round 9 mobile Google 3D with attribution"><div class="lbl">Google 3D <span>390×844</span></div></div>
-  </div>
-  <p style="color:var(--muted);margin-top:16px">Furniture and vehicles are illustrative open-data-anchored estimates. Google 3D remains display-only with Google, CESIUM ion and Data attribution visible. Round 9 starts from the available Round 7 checkout; no Round 8 changes were present.</p>
-</section>
-
-<section class="round" id="round-8">
-  <div class="r-head"><h2>Round 8 — Verified Artifacts Unavailable</h2><div class="sha">Campaign history gap</div></div>
-  <p style="color:var(--muted)">The Round 8 launch returned without a source change, saved captures or scout-r8 tag. Round 10 preserves this gap explicitly; no screenshots or completion claims have been substituted.</p>
-</section>
-
-<section class="round" id="round-7">
-  <div class="r-head">
-    <h2>Round 7 — Street-Level Realism, Yards &amp; Park Craft</h2>
-    <div class="sha">2026-11-30 · Codex / GPT-6 · tag scout-r7</div>
-  </div>
-  <p style="color:var(--muted);margin-bottom:16px">Raised sidewalks with 1,280 expansion joints, terrain-following OSIP driveways and a short street apron, 35 restrained rear-yard fences on county parcel edges, 14 OSM footpaths and eight court-side benches. Summer crowns gain smaller leaf clusters, varied greens and contact shadows at the original lidar positions. Google 3D gains a southwest sun, active soft shadows and display-only foliage/roof color separation.</p>
-  <div class="grid3">
-    <div class="shot" onclick="openLb(this)"><img src="assets/r7/desktop-legacy.png" alt="Round 7 desktop Legacy"><div class="lbl">Legacy <span>1440×900</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r7/desktop-upgraded.png" alt="Round 7 desktop Scout Upgraded yards and park"><div class="lbl">Scout Upgraded <span>1440×900</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r7/desktop-google3d.png" alt="Round 7 desktop Google 3D southwest daylight"><div class="lbl">Google 3D <span>1440×900</span></div></div>
-  </div>
-  <div class="grid2">
-    <div class="shot" onclick="openLb(this)"><img src="assets/r7/desktop-upgraded-closeup.png" alt="Round 7 park paths courts benches and tree clusters closeup"><div class="lbl">Park Craft Close-Up <span>1440×900</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r7/mobile-legacy.png" alt="Round 7 mobile Legacy"><div class="lbl">Legacy <span>390×844</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r7/mobile-upgraded.png" alt="Round 7 mobile Scout Upgraded"><div class="lbl">Scout Upgraded <span>390×844</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r7/mobile-google3d.png" alt="Round 7 mobile Google 3D with retained credits"><div class="lbl">Google 3D <span>390×844</span></div></div>
-  </div>
-  <p style="color:var(--muted);margin-top:16px">County parcels, OSM paths/courts and existing OSIP/lidar anchors determine placement. Fence presence, furniture and summer leaf shapes are presentation estimates, not surveyed details. All 78 buildings, 235 trees and the measured water tower remain. Cars stay on the 10 approved vehicular streets. Google 3D is display-only; Google, CESIUM ion and Data attribution remain visible.</p>
-</section>
-
-<section class="round" id="round-6">
-  <div class="r-head">
-    <h2>Round 6 — Landmark &amp; True Akron Silhouette Pass</h2>
-    <div class="sha">2026-11-29 · Codex / gpt-6.1-sol · commit 8f35608 · tag scout-r6</div>
-  </div>
-  <p style="color:var(--muted);margin-bottom:16px">Reservoir Park's water tower returns at its measured USGS lidar position and 47.59 m height, with an elevated bowl, domed cap, fluted riser, braced legs, catwalk and railing. Bungalows gain broader eaves and rafter tails; colonials gain boxed cornices. Roof-seated chimneys have flashing. Google 3D uses display-only bilateral surface smoothing, daylight white balance and clearer Summit County parcel lines.</p>
-  <div class="grid3">
-    <div class="shot" onclick="openLb(this)"><img src="assets/r6/desktop-legacy.png" alt="Round 6 desktop Legacy"><div class="lbl">Legacy <span>1440×900</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r6/desktop-upgraded.png" alt="Round 6 desktop Scout Upgraded with measured water tower"><div class="lbl">Scout Upgraded <span>1440×900</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r6/desktop-google3d.png" alt="Round 6 desktop Google 3D with bilateral smoothing and county parcel lines"><div class="lbl">Google 3D <span>1440×900</span></div></div>
-  </div>
-  <div class="grid2">
-    <div class="shot" onclick="openLb(this)"><img src="assets/r6/desktop-upgraded-closeup.png" alt="Round 6 elevated tank and braced frame closeup"><div class="lbl">Landmark Close-Up <span>1440×900</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r6/mobile-legacy.png" alt="Round 6 mobile Legacy"><div class="lbl">Legacy <span>390×844</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r6/mobile-upgraded.png" alt="Round 6 mobile Scout Upgraded"><div class="lbl">Scout Upgraded <span>390×844</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r6/mobile-google3d.png" alt="Round 6 mobile Google 3D"><div class="lbl">Google 3D <span>390×844</span></div></div>
-  </div>
-  <p style="color:var(--muted);margin-top:16px">Measured tower center: 41.0758168, −81.4670329; cap 402.00 m NAVD88, local ground 354.40 m. Historical USGS 2019 lidar and OSIP imagery establish location, height and tank envelope. Structural details and house ornaments are stylized estimates, not surveyed construction geometry. OSM supplies park context; its export has no tower tag. Google 3D remains display-only, with Google, CESIUM ion and Data attribution retained. Traffic remains restricted to vehicular streets.</p>
-</section>
-
-<section class="round" id="round-5">
-  <div class="r-head">
-    <h2>Round 5 — Observed Houses, Park-Safe Traffic &amp; Clearer Google 3D</h2>
-    <div class="sha">2026-11-29 · commit d899814 · local/reservoir-park-layer-upgrade</div>
-  </div>
-  <p style="color:var(--muted);margin-bottom:16px">78 roofs sampled from clipped Ohio OSIP imagery. 235 lidar tree peaks checked against observed aerial crown texture. Traffic restricted to 10 vehicular streets, with park interiors excluded. Google 3D uses finer detail, a higher camera and independent open-data building outlines.</p>
-  <div class="grid3">
-    <div class="shot" onclick="openLb(this)"><img src="assets/r5/desktop-legacy.png" alt="Round 5 desktop Legacy"><div class="lbl">Legacy <span>1440×900</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r5/desktop-upgraded.png" alt="Round 5 desktop Scout Upgraded"><div class="lbl">Scout Upgraded <span>1440×900</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r5/desktop-google3d.png" alt="Round 5 desktop Google 3D with open-data building outlines"><div class="lbl">Google 3D (Clipped) <span>1440×900</span></div></div>
-  </div>
-  <div class="grid2">
-    <div class="shot" onclick="openLb(this)"><img src="assets/r5/desktop-upgraded-closeup.png" alt="Round 5 Scout Upgraded roof and porch closeup"><div class="lbl">Scout Upgraded Close-Up <span>1440×900</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r5/mobile-legacy.png" alt="Round 5 mobile Legacy"><div class="lbl">Legacy <span>390×844</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r5/mobile-upgraded.png" alt="Round 5 mobile Scout Upgraded"><div class="lbl">Scout Upgraded <span>390×844</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r5/mobile-google3d.png" alt="Round 5 mobile Google 3D"><div class="lbl">Google 3D <span>390×844</span></div></div>
-  </div>
-  <p style="color:var(--muted);margin-top:16px">Evidence limits: OSIP is leaf-off, so bare-branch crowns have lower confidence and summer foliage is a presentation estimate. Facade colors, windows and porches remain architectural estimates based on county style and height. One building has insufficient lidar. No cross-gables passed the evidence threshold. Google photogrammetry retains its source limitations; no Google geometry or imagery was extracted for Scout.</p>
-</section>
-
-<section class="round">
-  <div class="r-head">
-    <h2>Round 4 — Visual Upgrade &amp; Desktop Google 3D Clip Fix</h2>
-    <div class="sha">2026-11-29 · commit 2d6f4a9 · local/reservoir-park-layer-upgrade</div>
-  </div>
-  <div class="grid3">
-    <div class="shot" onclick="openLb(this)"><img src="assets/r4/desktop-legacy.png" alt="R4 Desktop Legacy"><div class="lbl">Legacy <span>1440×900</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r4/desktop-upgraded.png" alt="R4 Desktop Scout Upgraded"><div class="lbl">Scout Upgraded <span>1440×900</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r4/desktop-google3d.png" alt="R4 Desktop Google 3D"><div class="lbl">Google 3D (Clipped) <span>1440×900</span></div></div>
-  </div>
-  <div class="grid2">
-    <div class="shot" onclick="openLb(this)"><img src="assets/r4/desktop-upgraded-closeup.png" alt="R4 Scout Upgraded Closeup"><div class="lbl">Scout Upgraded Close-Up <span>1440×900</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r4/mobile-legacy.png" alt="R4 Mobile Legacy"><div class="lbl">Legacy <span>390×844</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r4/mobile-upgraded.png" alt="R4 Mobile Upgraded"><div class="lbl">Scout Upgraded <span>390×844</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r4/mobile-google3d.png" alt="R4 Mobile Google 3D"><div class="lbl">Google 3D <span>390×844</span></div></div>
-  </div>
-</section>
-
-<section class="round">
-  <div class="r-head">
-    <h2>Round 3 — Baseline (Reservoir Park)</h2>
-    <div class="sha">2026-11-28/29 · commit f48532c · local/reservoir-park-layer-upgrade</div>
-  </div>
-  <div class="grid3">
-    <div class="shot" onclick="openLb(this)"><img src="assets/r3/desktop-legacy.png" alt="R3 Desktop Legacy"><div class="lbl">Legacy <span>1440×900</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r3/desktop-upgraded.png" alt="R3 Desktop Scout Upgraded"><div class="lbl">Scout Upgraded <span>1440×900</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r3/desktop-google3d.png" alt="R3 Desktop Google 3D"><div class="lbl">Google 3D (Baseline) <span>1440×900</span></div></div>
-  </div>
-  <div class="grid2">
-    <div class="shot" onclick="openLb(this)"><img src="assets/r3/desktop-upgraded-closeup.png" alt="R3 Scout Upgraded Closeup"><div class="lbl">Scout Upgraded Close-Up <span>1440×900</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r3/mobile-legacy.png" alt="R3 Mobile Legacy"><div class="lbl">Legacy <span>390×844</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r3/mobile-upgraded.png" alt="R3 Mobile Upgraded"><div class="lbl">Scout Upgraded <span>390×844</span></div></div>
-    <div class="shot" onclick="openLb(this)"><img src="assets/r3/mobile-google3d.png" alt="R3 Mobile Google 3D"><div class="lbl">Google 3D <span>390×844</span></div></div>
-  </div>
-</section>
-
-<div id="lb" onclick="this.classList.remove('open')"><img id="lb-img" alt=""></div>
+<h2 style="font-size:17px;margin:20px 0 10px">All Saved Rounds — Uniform 3-Slot Desktop Grid</h2>
+<div id="list"></div></div>
+<div id="lb"><button type="button" id="lb-close">Close (Esc)</button><img id="lb-img" alt=""><div id="lb-cap"></div></div>
 <script>
-function openLb(el){document.getElementById('lb-img').src=el.querySelector('img').src;document.getElementById('lb').classList.add('open');}
-document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('lb').classList.remove('open');});
-</script>
-</body>
-</html>
+const R=[
+{id:'r10',n:10,t:'Round 10 — Final Convergence & Showcase',sha:'8202930',tag:'scout-r10',d:'2026-11-30 10:35 AM MST',s:'Unified shadows, softer canopy shadows, native Google 3D desktop clip.'},
+{id:'r9',n:9,t:'Round 9 — Micro-Life Scale Polish & Leaf-Level LOD',sha:'18c2432',tag:'scout-r9',d:'2026-11-30 09:29 AM MST',s:'Normalized tree crowns, street micro-life, ten vehicular routes.'},
+{id:'r8',n:8,t:'Round 8 — No Verified Artifacts Saved',sha:'none',tag:'',d:'2026-11-30 08:35 AM MST',miss:1,s:'Exited without commit, tag, or screenshots.'},
+{id:'r7',n:7,t:'Round 7 — Street-Level Realism, Yards & Park Craft',sha:'d3f1ce4',tag:'scout-r7',d:'2026-11-30 08:20 AM MST',s:'Sidewalk joints, yard fences, park paths, benches, street props.'},
+{id:'r6',n:6,t:'Round 6 — Landmark & True Akron Silhouette',sha:'8f35608',tag:'scout-r6',d:'2026-11-29 10:19 PM MST',s:'Measured 47.59 m water tower and updated roof/porch silhouettes.'},
+{id:'r5',n:5,t:'Round 5 — Open-Data Detail & Park-Safe Traffic',sha:'d899814',tag:'',d:'2026-11-29 03:35 PM MST',s:'OSIP-sampled roof colors, 235 validated trees, park-safe traffic.'},
+{id:'r4',n:4,t:'Round 4 — Visual Upgrade & Desktop Google 3D Clip Fix',sha:'2d6f4a9',tag:'',d:'2026-11-29 02:56 PM MST',s:'Fixed desktop Google 3D boundary clipping and open-data framing.'},
+{id:'r3',n:3,t:'Round 3 — Earliest Saved 3-Mode Baseline',sha:'f48532c',tag:'',d:'2026-11-29 05:20 AM MST',s:'Earliest archived 3-mode capture set (R1-R2 predated screenshot archiving).'}
+];
+const AV=R.filter(x=>!x.miss),lS=document.getElementById('l-r'),rS=document.getElementById('r-r'),vS=document.getElementById('v-m');let mode='r';
+AV.forEach(x=>{lS.add(new Option(`R${x.n} (${x.d.slice(0,10)} · ${x.sha})`,x.id));rS.add(new Option(`R${x.n} (${x.d.slice(0,10)} · ${x.sha})`,x.id));});
+lS.value='r6';rS.value='r9';
+const setC=(p,t,m,s,n)=>{document.getElementById(p+'t').textContent=t;document.getElementById(p+'m').textContent=m;const i=document.getElementById(p+'i');i.src=s;document.getElementById(p+'n').textContent=n;document.getElementById(p+'w').onclick=()=>openLb(s,`${t} (${m})`);};
+function render(){
+  const L=AV.find(x=>x.id===lS.value),Ri=AV.find(x=>x.id===rS.value),v=vS.value,vl=vS.options[vS.selectedIndex].text;
+  document.getElementById('m-r').classList.toggle('active',mode==='r');document.getElementById('m-g').classList.toggle('active',mode==='g');
+  rS.disabled=mode==='g';vS.disabled=mode==='g';
+  if(mode==='g'){setC('l',`R${L.n} — Scout Upgraded`,`${L.sha} · ${L.d}`,`assets/${L.id}/desktop-upgraded.png`,L.s);setC('r',`R${L.n} — Google 3D`,`${L.sha} · ${L.d}`,`assets/${L.id}/desktop-google3d.png`,'Display-only Google 3D reference from same run.');}
+  else{setC('l',`R${L.n} — ${vl}`,`${L.sha} · ${L.d}`,`assets/${L.id}/${v}.png`,L.s);setC('r',`R${Ri.n} — ${vl}`,`${Ri.sha} · ${Ri.d}`,`assets/${Ri.id}/${v}.png`,Ri.s);}
+}
+document.getElementById('m-r').onclick=()=>{mode='r';render();};document.getElementById('m-g').onclick=()=>{mode='g';render();};
+lS.onchange=render;rS.onchange=render;vS.onchange=render;
+document.getElementById('swap').onclick=()=>{const t=lS.value;lS.value=rS.value;rS.value=t;render();};
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=b.dataset.p;mode=p==='r10-g'?'g':'r';if(p==='r6-r9'){lS.value='r6';rS.value='r9';vS.value='desktop-upgraded';}if(p==='r3-r10'){lS.value='r3';rS.value='r10';vS.value='desktop-upgraded';}if(p==='r5-r10'){lS.value='r5';rS.value='r10';vS.value='desktop-upgraded';}if(p==='r6-r10-c'){lS.value='r6';rS.value='r10';vS.value='desktop-upgraded-closeup';}if(p==='r10-g'){lS.value='r10';}render();});
+const list=document.getElementById('list');
+R.forEach(x=>{const s=document.createElement('section');s.className='round';s.id=`round-${x.n}`;
+if(x.miss){s.innerHTML=`<div class="rhead"><h3>${x.t}</h3><div class="sha">${x.d}</div></div><p class="rdesc">${x.s}</p>`;list.appendChild(s);return;}
+s.innerHTML=`<div class="rhead"><h3>${x.t}</h3><div class="sha">${x.d} · commit ${x.sha}${x.tag?' · '+x.tag:''}</div></div><p class="rdesc">${x.s}</p>
+<div class="g3">
+  <div class="shot" data-s="assets/${x.id}/desktop-legacy.png" data-c="R${x.n} Legacy · ${x.d}"><img src="assets/${x.id}/desktop-legacy.png" loading="lazy"><div class="lbl">1. Legacy <span>1440x900</span></div></div>
+  <div class="shot" data-s="assets/${x.id}/desktop-upgraded.png" data-c="R${x.n} Scout Upgraded · ${x.d}"><img src="assets/${x.id}/desktop-upgraded.png" loading="lazy"><div class="lbl">2. Scout Upgraded <span>1440x900</span></div></div>
+  <div class="shot" data-s="assets/${x.id}/desktop-google3d.png" data-c="R${x.n} Google 3D · ${x.d}"><img src="assets/${x.id}/desktop-google3d.png" loading="lazy"><div class="lbl">3. Google 3D <span>1440x900</span></div></div>
+</div>
+<details class="more"><summary>Close-up &amp; Mobile captures (4)</summary>
+  <p class="gap">R3-R10 captured Scout close-ups only (no matched Google 3D close-up). V11 will capture matched neighborhood close-ups for both Scout and Google 3D at identical camera coordinates.</p>
+  <div class="g4">
+    <div class="shot" data-s="assets/${x.id}/desktop-upgraded-closeup.png" data-c="R${x.n} Scout Close-Up · ${x.d}"><img src="assets/${x.id}/desktop-upgraded-closeup.png" loading="lazy"><div class="lbl">Scout Close-Up <span>1440x900</span></div></div>
+    <div class="shot" data-s="assets/${x.id}/mobile-legacy.png" data-c="R${x.n} Mobile Legacy · ${x.d}"><img src="assets/${x.id}/mobile-legacy.png" loading="lazy"><div class="lbl">Mobile Legacy <span>390x844</span></div></div>
+    <div class="shot" data-s="assets/${x.id}/mobile-upgraded.png" data-c="R${x.n} Mobile Upgraded · ${x.d}"><img src="assets/${x.id}/mobile-upgraded.png" loading="lazy"><div class="lbl">Mobile Upgraded <span>390x844</span></div></div>
+    <div class="shot" data-s="assets/${x.id}/mobile-google3d.png" data-c="R${x.n} Mobile Google 3D · ${x.d}"><img src="assets/${x.id}/mobile-google3d.png" loading="lazy"><div class="lbl">Mobile Google 3D <span>390x844</span></div></div>
+  </div>
+</details>`;list.appendChild(s);});
+document.querySelectorAll('.shot').forEach(el=>el.onclick=()=>openLb(el.dataset.s,el.dataset.c));
+const lb=document.getElementById('lb');function openLb(s,c){document.getElementById('lb-img').src=s;document.getElementById('lb-cap').textContent=c;lb.classList.add('open');}
+document.getElementById('lb-close').onclick=()=>lb.classList.remove('open');lb.onclick=e=>{if(e.target===lb)lb.classList.remove('open');};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('open');});render();
+</script></body></html>
