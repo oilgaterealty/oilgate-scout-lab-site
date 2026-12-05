@@ -34,7 +34,7 @@ details.more summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--a
 #lb.open{display:flex}#lb img{max-width:96vw;max-height:84vh;object-fit:contain;border-radius:10px}
 #lb-cap{margin-top:10px;font-size:13px}#lb-close{position:fixed;top:14px;right:16px;background:var(--p2);color:var(--tx);border:1px solid var(--bd);border-radius:8px;padding:6px 12px;cursor:pointer}
 </style></head><body><div class="wrap">
-<header><div><h1>Oilgate Scout 3D — Reservoir Park Round Comparator</h1><p class="sub">Compare any two saved rounds (R3–R10) side by side with verified commit dates and uniform 3-slot grids. Click any image to zoom.</p></div></header>
+<header><div><h1>Oilgate Scout 3D — Reservoir Park Round Comparator</h1><p class="sub">Compare any two saved rounds (R3–V12) side by side with verified commit dates and uniform 3-slot grids. Click any image to zoom.</p></div></header>
 <section id="round-comparator">
 <div class="row">
   <div class="grp"><button type="button" class="btn active" id="m-r">Round vs Round</button><button type="button" class="btn" id="m-g">Scout Upgraded vs Google 3D</button></div>
@@ -42,6 +42,9 @@ details.more summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--a
   <div class="grp"><label class="sm" for="v-m">View</label><select id="v-m"><option value="desktop-upgraded">Scout Upgraded (Desktop)</option><option value="desktop-google3d">Google 3D (Desktop)</option><option value="desktop-legacy">Legacy (Desktop)</option><option value="desktop-upgraded-closeup">Scout Close-Up (Desktop)</option><option value="mobile-upgraded">Mobile Upgraded</option><option value="mobile-google3d">Mobile Google 3D</option></select></div>
 </div>
 <div class="presets"><span class="sm">Quick:</span>
+  <button type="button" class="btn" data-p="v12-close">V12 Close-Up: Scout vs Google 3D</button>
+  <button type="button" class="btn" data-p="v11-v12-close">V11 (before) → V12 Close-Up</button>
+  <button type="button" class="btn" data-p="v12-over">V12 Overview: Scout vs Google 3D</button>
   <button type="button" class="btn" data-p="v11-close">V11 Close-Up: Scout vs Google 3D</button>
   <button type="button" class="btn" data-p="v11-over">V11 Overview: Scout vs Google 3D</button>
   <button type="button" class="btn" data-p="v11-r10">R10 vs V11 (Scout)</button>
@@ -61,6 +64,7 @@ details.more summary{cursor:pointer;font-size:13px;font-weight:600;color:var(--a
 <div id="lb"><button type="button" id="lb-close">Close (Esc)</button><img id="lb-img" alt=""><div id="lb-cap"></div></div>
 <script>
 const R=[
+{id:'v12',n:12,t:'V12 — Full Restart (Cycles-baked open-data world)',sha:'4aa0f94',tag:'scout-v12',d:'Dec 4, 2026 6:50 PM MST',v11:1,s:"Full restart of the Scout view. Ohio OSIP 2025 6-inch photo ground (re-registered, summer-graded, baked canopy shade), 77 USGS LiDAR houses with OSIP-projected shingle roofs, CC0 siding/brick/stucco walls, glass, porches and gutters, all lit by one Blender 5.2 Cycles sun+sky bake; 235 LiDAR trees + LiDAR shrubs as leafy card trees. No Google data used."},
 {id:'v11',n:11,t:'V11 — Clean Reset (Blender 5.2 LiDAR Houses + Clean Google 3D)',sha:'42f03d1',tag:'scout-v11',d:'2026-11-30 03:07 PM MST',v11:1,s:'77 Blender 5.2 LiDAR houses (47 gabled, 26 hipped, 1,028 recessed windows, 57 porches, Cycles AO bake), clean Google 3D default (zero overlay clutter), matched 1588 Newton St close-up camera.'},
 {id:'r10',n:10,t:'Round 10 — Final Convergence & Showcase',sha:'8202930',tag:'scout-r10',d:'2026-11-30 10:35 AM MST',s:'Unified shadows, softer canopy shadows, native Google 3D desktop clip.'},
 {id:'r9',n:9,t:'Round 9 — Micro-Life Scale Polish & Leaf-Level LOD',sha:'18c2432',tag:'scout-r9',d:'2026-11-30 09:29 AM MST',s:'Normalized tree crowns, street micro-life, ten vehicular routes.'},
@@ -71,37 +75,39 @@ const R=[
 {id:'r4',n:4,t:'Round 4 — Visual Upgrade & Desktop Google 3D Clip Fix',sha:'2d6f4a9',tag:'',d:'2026-11-29 02:56 PM MST',s:'Fixed desktop Google 3D boundary clipping and open-data framing.'},
 {id:'r3',n:3,t:'Round 3 — Earliest Saved 3-Mode Baseline',sha:'f48532c',tag:'',d:'2026-11-29 05:20 AM MST',s:'Earliest archived 3-mode capture set (R1-R2 predated screenshot archiving).'}
 ];
-const AV=R.filter(x=>!x.miss),lS=document.getElementById('l-r'),rS=document.getElementById('r-r'),vS=document.getElementById('v-m');let mode='v11c';
+const AV=R.filter(x=>!x.miss),lS=document.getElementById('l-r'),rS=document.getElementById('r-r'),vS=document.getElementById('v-m');let mode='v12c';
 AV.forEach(x=>{lS.add(new Option(`R${x.n} (${x.d.slice(0,10)} · ${x.sha})`,x.id));rS.add(new Option(`R${x.n} (${x.d.slice(0,10)} · ${x.sha})`,x.id));});
-lS.value='r10';rS.value='v11';
+lS.value='v11';rS.value='v12';
 const setC=(p,t,m,s,n)=>{document.getElementById(p+'t').textContent=t;document.getElementById(p+'m').textContent=m;const i=document.getElementById(p+'i');i.src=s;document.getElementById(p+'n').textContent=n;document.getElementById(p+'w').onclick=()=>openLb(s,`${t} (${m})`);};
 function render(){
   const L=AV.find(x=>x.id===lS.value),Ri=AV.find(x=>x.id===rS.value),v=vS.value,vl=vS.options[vS.selectedIndex].text;
   document.getElementById('m-r').classList.toggle('active',mode==='r');document.getElementById('m-g').classList.toggle('active',mode==='g');
   rS.disabled=mode==='g';vS.disabled=mode==='g';
-  if(mode==='v11c'){const V=AV.find(x=>x.id==='v11');setC('l','V11 Close-Up — Scout V11 (Blender LiDAR)',`${V.sha} · ${V.d}`,'assets/v11/desktop-closeup-scout.png',V.s);setC('r','V11 Close-Up — Google 3D (Matched Camera)',`${V.sha} · ${V.d}`,'assets/v11/desktop-closeup-google3d.png','Exact same 1588 Newton St camera & 36.87 deg FOV, zero overlay clutter.');}
+  if(mode==='v12c'){const V=AV.find(x=>x.id==='v12');setC('l','V12 Close-Up — Scout V12 (Cycles-baked open data)',`${V.sha} · ${V.d}`,'assets/v12/desktop-closeup-scout.png',V.s);setC('r','V12 Close-Up — Google 3D (Matched Camera)',`${V.sha} · ${V.d}`,'assets/v12/desktop-closeup-google3d.png','Same 1588 Newton St camera and 36.87 deg FOV. Display-only visual bar.');}
+  else if(mode==='v1112c'){const A=AV.find(x=>x.id==='v11'),B=AV.find(x=>x.id==='v12');setC('l','V11 Close-Up — Scout (before)',`${A.sha} · ${A.d}`,'assets/v11/desktop-closeup-scout.png',A.s);setC('r','V12 Close-Up — Scout (after)',`${B.sha} · ${B.d}`,'assets/v12/desktop-closeup-scout.png',B.s);}
+  else if(mode==='v11c'){const V=AV.find(x=>x.id==='v11');setC('l','V11 Close-Up — Scout V11 (Blender LiDAR)',`${V.sha} · ${V.d}`,'assets/v11/desktop-closeup-scout.png',V.s);setC('r','V11 Close-Up — Google 3D (Matched Camera)',`${V.sha} · ${V.d}`,'assets/v11/desktop-closeup-google3d.png','Exact same 1588 Newton St camera & 36.87 deg FOV, zero overlay clutter.');}
   else if(mode==='g'){setC('l',`${L.v11?'V11':'R'+L.n} — Scout Upgraded`,`${L.sha} · ${L.d}`,`assets/${L.id}/desktop-upgraded.png`,L.s);setC('r',`${L.v11?'V11':'R'+L.n} — Google 3D`,`${L.sha} · ${L.d}`,`assets/${L.id}/desktop-google3d.png`,'Display-only Google 3D reference from same run.');}
   else{setC('l',`R${L.n} — ${vl}`,`${L.sha} · ${L.d}`,`assets/${L.id}/${v}.png`,L.s);setC('r',`R${Ri.n} — ${vl}`,`${Ri.sha} · ${Ri.d}`,`assets/${Ri.id}/${v}.png`,Ri.s);}
 }
 document.getElementById('m-r').onclick=()=>{mode='r';render();};document.getElementById('m-g').onclick=()=>{mode='g';render();};
 lS.onchange=render;rS.onchange=render;vS.onchange=render;
 document.getElementById('swap').onclick=()=>{const t=lS.value;lS.value=rS.value;rS.value=t;render();};
-document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=b.dataset.p;mode=p==='v11-close'?'v11c':(p==='r10-g'||p==='v11-over'?'g':'r');if(p==='v11-over'){lS.value='v11';}if(p==='v11-r10'){lS.value='r10';rS.value='v11';vS.value='desktop-upgraded';}if(p==='r6-r9'){lS.value='r6';rS.value='r9';vS.value='desktop-upgraded';}if(p==='r3-r10'){lS.value='r3';rS.value='r10';vS.value='desktop-upgraded';}if(p==='r5-r10'){lS.value='r5';rS.value='r10';vS.value='desktop-upgraded';}if(p==='r6-r10-c'){lS.value='r6';rS.value='r10';vS.value='desktop-upgraded-closeup';}if(p==='r10-g'){lS.value='r10';}render();});
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const p=b.dataset.p;mode=p==='v12-close'?'v12c':p==='v11-v12-close'?'v1112c':p==='v11-close'?'v11c':(p==='r10-g'||p==='v11-over'||p==='v12-over'?'g':'r');if(p==='v11-over'){lS.value='v11';}if(p==='v12-over'){lS.value='v12';}if(p==='v11-r10'){lS.value='r10';rS.value='v11';vS.value='desktop-upgraded';}if(p==='r6-r9'){lS.value='r6';rS.value='r9';vS.value='desktop-upgraded';}if(p==='r3-r10'){lS.value='r3';rS.value='r10';vS.value='desktop-upgraded';}if(p==='r5-r10'){lS.value='r5';rS.value='r10';vS.value='desktop-upgraded';}if(p==='r6-r10-c'){lS.value='r6';rS.value='r10';vS.value='desktop-upgraded-closeup';}if(p==='r10-g'){lS.value='r10';}render();});
 const list=document.getElementById('list');
 R.forEach(x=>{const s=document.createElement('section');s.className='round';s.id=`round-${x.n}`;
 if(x.miss){s.innerHTML=`<div class="rhead"><h3>${x.t}</h3><div class="sha">${x.d}</div></div><p class="rdesc">${x.s}</p>`;list.appendChild(s);return;}
 if(x.v11){s.innerHTML=`<div class="rhead"><h3>${x.t}</h3><div class="sha">${x.d} · commit ${x.sha} · ${x.tag}</div></div><p class="rdesc">${x.s}</p>
 <div class="cgrid" style="margin-bottom:10px">
-  <div class="shot" data-s="assets/v11/desktop-closeup-scout.png" data-c="V11 Close-Up Scout (Blender LiDAR) · ${x.d}"><img src="assets/v11/desktop-closeup-scout.png"><div class="lbl">V11 Close-Up: Scout (Blender LiDAR) <span>1440x900</span></div></div>
-  <div class="shot" data-s="assets/v11/desktop-closeup-google3d.png" data-c="V11 Close-Up Google 3D (Matched) · ${x.d}"><img src="assets/v11/desktop-closeup-google3d.png"><div class="lbl">V11 Close-Up: Google 3D (Matched) <span>1440x900</span></div></div>
+  <div class="shot" data-s="assets/${x.id}/desktop-closeup-scout.png" data-c="${x.id.toUpperCase()} Close-Up Scout (Blender LiDAR) · ${x.d}"><img src="assets/${x.id}/desktop-closeup-scout.png"><div class="lbl">${x.id.toUpperCase()} Close-Up: Scout (Blender LiDAR) <span>1440x900</span></div></div>
+  <div class="shot" data-s="assets/${x.id}/desktop-closeup-google3d.png" data-c="${x.id.toUpperCase()} Close-Up Google 3D (Matched) · ${x.d}"><img src="assets/${x.id}/desktop-closeup-google3d.png"><div class="lbl">${x.id.toUpperCase()} Close-Up: Google 3D (Matched) <span>1440x900</span></div></div>
 </div>
 <div class="cgrid">
-  <div class="shot" data-s="assets/v11/desktop-overview-scout.png" data-c="V11 Overview Scout · ${x.d}"><img src="assets/v11/desktop-overview-scout.png"><div class="lbl">V11 Overview: Scout <span>1440x900</span></div></div>
-  <div class="shot" data-s="assets/v11/desktop-overview-google3d.png" data-c="V11 Overview Google 3D · ${x.d}"><img src="assets/v11/desktop-overview-google3d.png"><div class="lbl">V11 Overview: Google 3D <span>1440x900</span></div></div>
+  <div class="shot" data-s="assets/${x.id}/desktop-overview-scout.png" data-c="${x.id.toUpperCase()} Overview Scout · ${x.d}"><img src="assets/${x.id}/desktop-overview-scout.png"><div class="lbl">${x.id.toUpperCase()} Overview: Scout <span>1440x900</span></div></div>
+  <div class="shot" data-s="assets/${x.id}/desktop-overview-google3d.png" data-c="${x.id.toUpperCase()} Overview Google 3D · ${x.d}"><img src="assets/${x.id}/desktop-overview-google3d.png"><div class="lbl">${x.id.toUpperCase()} Overview: Google 3D <span>1440x900</span></div></div>
 </div>
 <details class="more"><summary>Mobile captures (2)</summary><div class="cgrid" style="margin-top:8px">
-  <div class="shot" data-s="assets/v11/mobile-overview-scout.png" data-c="V11 Mobile Scout · ${x.d}"><img src="assets/v11/mobile-overview-scout.png" loading="lazy"><div class="lbl">Mobile Scout V11 <span>390x844</span></div></div>
-  <div class="shot" data-s="assets/v11/mobile-overview-google3d.png" data-c="V11 Mobile Google 3D · ${x.d}"><img src="assets/v11/mobile-overview-google3d.png" loading="lazy"><div class="lbl">Mobile Google 3D <span>390x844</span></div></div>
+  <div class="shot" data-s="assets/${x.id}/mobile-overview-scout.png" data-c="${x.id.toUpperCase()} Mobile Scout · ${x.d}"><img src="assets/${x.id}/mobile-overview-scout.png" loading="lazy"><div class="lbl">Mobile Scout ${x.id.toUpperCase()} <span>390x844</span></div></div>
+  <div class="shot" data-s="assets/${x.id}/mobile-overview-google3d.png" data-c="${x.id.toUpperCase()} Mobile Google 3D · ${x.d}"><img src="assets/${x.id}/mobile-overview-google3d.png" loading="lazy"><div class="lbl">Mobile Google 3D <span>390x844</span></div></div>
 </div></details>`;list.appendChild(s);return;}
 s.innerHTML=`<div class="rhead"><h3>${x.t}</h3><div class="sha">${x.d} · commit ${x.sha}${x.tag?' · '+x.tag:''}</div></div><p class="rdesc">${x.s}</p>
 <div class="g3">
