@@ -1,0 +1,206 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Scout 3D — Reservoir Park Cutout v13 (Colab A100)</title>
+  <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.5.0/model-viewer.min.js"></script>
+  <style>
+    :root {
+      --bg: #0b1017;
+      --panel: #131b26;
+      --border: #233044;
+      --text: #eef3fb;
+      --muted: #93a4bc;
+      --accent: #38d39f;
+      --accent2: #5aa9ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1320px; margin: 0 auto; padding: 20px 16px 56px; }
+    header {
+      display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+      gap: 10px; margin-bottom: 16px;
+    }
+    h1 { margin: 0; font-size: 1.45rem; letter-spacing: -0.01em; }
+    .sub { color: var(--muted); font-size: 0.92rem; margin: 4px 0 0; }
+    .pill {
+      display: inline-block; padding: 4px 10px; border-radius: 999px;
+      background: rgba(56,211,159,0.12); color: var(--accent);
+      border: 1px solid rgba(56,211,159,0.35); font-size: 0.8rem; font-weight: 600;
+    }
+    .stats {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px; margin-bottom: 18px;
+    }
+    .stat {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 10px; padding: 12px 14px;
+    }
+    .stat .k { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat .v { font-size: 1.2rem; font-weight: 700; margin-top: 2px; }
+    .stat .d { font-size: 0.78rem; color: var(--accent); margin-top: 2px; }
+    .viewer-card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; overflow: hidden; margin-bottom: 22px;
+    }
+    .viewer-head {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+      gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--border);
+    }
+    .viewer-head strong { font-size: 0.98rem; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .btn {
+      background: #1c2738; color: var(--text); border: 1px solid var(--border);
+      border-radius: 8px; padding: 6px 12px; font-size: 0.82rem; font-weight: 600;
+      text-decoration: none; cursor: pointer;
+    }
+    .btn:hover { border-color: var(--accent2); color: #fff; }
+    model-viewer {
+      width: 100%; height: 68vh; min-height: 440px; max-height: 760px;
+      background: radial-gradient(circle at 50% 20%, #24344c 0%, #0d141e 78%);
+      display: block;
+    }
+    .section-title { font-size: 1.12rem; margin: 24px 0 12px; }
+    .cards { display: grid; grid-template-columns: 1fr; gap: 18px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 12px; overflow: hidden;
+    }
+    .card-head {
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+      gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--border);
+    }
+    .card-head span { font-weight: 600; font-size: 0.95rem; }
+    .card-head a { color: var(--accent2); font-size: 0.82rem; text-decoration: none; }
+    .card img { width: 100%; height: auto; display: block; cursor: zoom-in; }
+    footer { margin-top: 28px; color: var(--muted); font-size: 0.82rem; text-align: center; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <h1>Scout 3D — Reservoir Park Parcel-Square Cutout (Colab A100 v13)</h1>
+        <p class="sub">100% open-data USGS 3DEP LiDAR + Summit County footprints + Ohio OSIP 2025 6-inch ortho · Zero Google 3D Tiles extraction</p>
+      </div>
+      <span class="pill">NVIDIA A100-SXM4-40GB · VERIFIED</span>
+    </header>
+
+    <section class="stats">
+      <div class="stat">
+        <div class="k">Colab CU Burn</div>
+        <div class="v">-1.03 CU</div>
+        <div class="d">1392.76 → 1391.73 CU</div>
+      </div>
+      <div class="stat">
+        <div class="k">Cutout Solid</div>
+        <div class="v">is_watertight: true</div>
+        <div class="d">52,524 faces · 14m slate skirt</div>
+      </div>
+      <div class="stat">
+        <div class="k">House Verts Welded</div>
+        <div class="v">51,554</div>
+        <div class="d">238,213 → 186,659 (-21.6%)</div>
+      </div>
+      <div class="stat">
+        <div class="k">DEM Snapped</div>
+        <div class="v">77 Buildings</div>
+        <div class="d">-0.45m embed · 359 GPU-denoised</div>
+      </div>
+      <div class="stat">
+        <div class="k">Upgraded GLB</div>
+        <div class="v">19.19 MB</div>
+        <div class="d">213,351 total verts · 187,782 tris</div>
+      </div>
+    </section>
+
+    <section class="viewer-card">
+      <div class="viewer-head">
+        <strong>Interactive 3D Cutout Viewer (Drag to Orbit · Scroll to Zoom · Right-Drag to Pan)</strong>
+        <div class="btn-row">
+          <button class="btn" id="resetCam">Reset Camera</button>
+          <a class="btn" href="./reservoir-park-cutout-v13-colab-a100.glb" download>Download .GLB (19.2 MB)</a>
+          <a class="btn" href="./metrics.json" target="_blank" rel="noopener">metrics.json</a>
+        </div>
+      </div>
+      <model-viewer
+        id="mv"
+        src="./reservoir-park-cutout-v13-colab-a100.glb"
+        alt="Reservoir Park Scout 3D Watertight Parcel-Square Cutout v13"
+        camera-controls
+        touch-action="pan-y"
+        shadow-intensity="1.15"
+        shadow-softness="0.85"
+        exposure="1.08"
+        environment-image="neutral"
+        camera-orbit="38deg 58deg 520m"
+        min-camera-orbit="auto 12deg 35m"
+        max-camera-orbit="auto 86deg 1100m"
+        field-of-view="38deg"
+        loading="eager">
+      </model-viewer>
+    </section>
+
+    <h2 class="section-title">A100 CUDA Before-vs-After High-Res Renders (Click Any Image for Full Resolution)</h2>
+    <section class="cards">
+      <article class="card">
+        <div class="card-head">
+          <span>1. Isometric Overview — Floating v11 Houses vs. Watertight DEM+OSIP Cutout Solid</span>
+          <a href="./compare_overview_iso.png" target="_blank" rel="noopener">Open full PNG ↗</a>
+        </div>
+        <a href="./compare_overview_iso.png" target="_blank" rel="noopener">
+          <img src="./compare_overview_iso.png" alt="Before vs After Isometric Overview" loading="lazy" />
+        </a>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <span>2. Neighborhood Street Close-Up — DEM-Snapped Foundations + GPU Taubin Denoising</span>
+          <a href="./compare_closeup_street.png" target="_blank" rel="noopener">Open full PNG ↗</a>
+        </div>
+        <a href="./compare_closeup_street.png" target="_blank" rel="noopener">
+          <img src="./compare_closeup_street.png" alt="Before vs After Street Close-Up" loading="lazy" />
+        </a>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <span>3. Parcel-Square Border &amp; 14m Dark-Slate Architectural Skirt Edge</span>
+          <a href="./compare_edge_cutout.png" target="_blank" rel="noopener">Open full PNG ↗</a>
+        </div>
+        <a href="./compare_edge_cutout.png" target="_blank" rel="noopener">
+          <img src="./compare_edge_cutout.png" alt="Before vs After Cutout Edge" loading="lazy" />
+        </a>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <span>4. 1920×1080 Full-Frame Hero Showcase — Upgraded Scout 3D Cutout</span>
+          <a href="./after_hero_showcase.png" target="_blank" rel="noopener">Open full PNG ↗</a>
+        </div>
+        <a href="./after_hero_showcase.png" target="_blank" rel="noopener">
+          <img src="./after_hero_showcase.png" alt="After Hero Showcase 1920x1080" loading="lazy" />
+        </a>
+      </article>
+    </section>
+
+    <footer>
+      Oilgate Scout 3D · Reservoir Park (Akron, OH 44305) · Built on Google Colab A100-SXM4-40GB · 2026-12-18
+    </footer>
+  </div>
+  <script>
+    const mv = document.getElementById('mv');
+    document.getElementById('resetCam').addEventListener('click', () => {
+      mv.cameraOrbit = '38deg 58deg 520m';
+      mv.fieldOfView = '38deg';
+    });
+  </script>
+</body>
+</html>

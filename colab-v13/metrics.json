@@ -1,0 +1,46 @@
+{
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "source_asset": "oilgate-scout@local/reservoir-park-v12-restart:public/data/reservoir-park/v11-houses.glb + elevation.json + border.geojson + v12/ground_r*c*.webp",
+  "before": {
+    "house_verts": 238213,
+    "house_faces": 135258,
+    "terrain_cutout_solid": false,
+    "watertight_submeshes": "0/518",
+    "bounds_min": [
+      -122.71267700195312,
+      -2.5999999046325684,
+      -259.50498247146606
+    ],
+    "bounds_max": [
+      90.15091896057129,
+      11.396955490112305,
+      261.71384620666504
+    ],
+    "glb_bytes": 10827020
+  },
+  "after": {
+    "house_verts": 186659,
+    "house_faces": 135258,
+    "welded_duplicate_verts": 51554,
+    "terrain_cutout_verts": 26264,
+    "terrain_cutout_faces": 52524,
+    "terrain_cutout_watertight": true,
+    "terrain_cutout_volume_m3": 2790833.7,
+    "total_scene_verts": 213351,
+    "total_scene_faces": 187794,
+    "buildings_snapped_to_dem": 77,
+    "submeshes_gpu_taubin_denoised": 359,
+    "bounds_min": [
+      -137.14315612805615,
+      -20.04071044921875,
+      -291.93152752597933
+    ],
+    "bounds_max": [
+      117.99434507244929,
+      16.938507080078125,
+      273.59246556491985
+    ],
+    "glb_bytes": 20121636
+  },
+  "geometry_elapsed_s": 11.42
+}
