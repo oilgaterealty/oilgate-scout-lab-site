@@ -1,0 +1,43 @@
+{
+  "version": "v14-real-open-data-houses",
+  "gpu": "NVIDIA A100-SXM4-40GB",
+  "runtime_sec": 41.91,
+  "legal_sources": [
+    "USGS 3DEP Ohio Statewide Phase 1 2019 LiDAR (.laz / buildings-upgraded.json)",
+    "Ohio OSIP 2025 6-inch Orthophoto (8 tiles stitched 2560x5180, planar roof + terrain UV)",
+    "Summit County Fiscal Office Parcels (stories, yearBuilt, style, sqft)",
+    "USGS 3DEP DEM (40x32 elevation grid)"
+  ],
+  "google_3d_tiles_used": false,
+  "terrain_plinth": {
+    "is_watertight": true,
+    "vertices": 108,
+    "faces": 212,
+    "volume_m3": 2373021.8,
+    "skirt_depth_m": 14.0
+  },
+  "houses": {
+    "reconstructed_count": 77,
+    "direct_gpu_lidar_fitted": 64,
+    "mean_roof_rmse_m": 1.665,
+    "total_vertices": 10431,
+    "total_faces": 15761,
+    "osip_roof_projection": true,
+    "akron_facade_palettes": 6
+  },
+  "water_tower_landmark": {
+    "id": "reservoir-park-water-tower (rp-18 parcel)",
+    "height_m": 47.59,
+    "ground_elev_m": 354.4,
+    "top_elev_m": 402.0,
+    "vertices": 726,
+    "faces": 1408
+  },
+  "glb_file": "reservoir-park-cutout-v14-colab-a100.glb",
+  "glb_bytes": 18615444,
+  "colab_cu_before": 1391.73,
+  "colab_cu_after": 1389.66,
+  "colab_cu_burned": 2.07,
+  "lidar_points_loaded": 1183099,
+  "lidar_elevated_gpu_returns": 434005
+}
